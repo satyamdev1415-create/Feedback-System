@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #141e30, #243b55);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .main-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .feedback-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+         .title {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .btn-custom {
+            background: #00c6ff;
+            border: none;
+            font-weight: bold;
+        }
+
+        .btn-custom:hover {
+            background: #0072ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="main-card">
+
+                <h1 class="text-center mb-4 title">
+                    Feedback System
+                </h1>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        {{ form.name }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.email }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.rating }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.message }}
+                    </div>
+
+                    <button class="btn btn-custom w-100 py-2">
+                        Submit Feedback
+                    </button>
+                </form>
+
+            </div>
+
+             <h2 class="mt-5 text-center">
+                User Feedbacks
+            </h2>
+
+            {% for feedback in feedbacks %}
+
+              <div class="feedback-card">
+
+                 <h4>
+                    {{ feedback.name }}
+                 </h4>
+
+                 <p>
+                    {{ feedback.email }}
+                 </p>
+
+                 <p>
+                    ⭐ Rating: {{ feedback.rating }}/5
+                 </p>
+
+                 <p>
+                    {{ feedback.message }}
+                 </p>
+
+                 <small>
+                    {{ feedback.created_at }}
+                 </small>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
+
+
+            
+
+              
